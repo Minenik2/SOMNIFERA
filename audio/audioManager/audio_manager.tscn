@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://cruxsxnmtrotx" path="res://audio/music/hife.wav" id="3_3foob"]
 [ext_resource type="AudioStream" uid="uid://jsctqunpcxu0" path="res://audio/music/tore.wav" id="4_aen41"]
 [ext_resource type="AudioStream" uid="uid://cdtv6hej8lvn1" path="res://audio/music/ture.wav" id="5_5hqcd"]
+[ext_resource type="AudioStream" uid="uid://bykwcuh55spgo" path="res://audio/attack.ogg" id="6_attack"]
+[ext_resource type="AudioStream" uid="uid://dp46th1cmrh1" path="res://audio/cardPlay2.ogg" id="7_cardplay2"]
 
 [node name="AudioManager" type="AudioStreamPlayer" unique_id=407594726 node_paths=PackedStringArray("music_player")]
 volume_db = -30.0
@@ -18,4 +20,14 @@ songs = Array[AudioStream]([ExtResource("2_uhf0o"), ExtResource("3_3foob"), ExtR
 stream = ExtResource("2_dpd6d")
 volume_db = -10.0
 pitch_scale = 2.1
+bus = &"SFX"
+
+[node name="attackHit" type="AudioStreamPlayer" parent="." unique_id=378789381]
+stream = ExtResource("6_attack")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="cardPlay2" type="AudioStreamPlayer" parent="." unique_id=378789382]
+stream = ExtResource("7_cardplay2")
+volume_db = -10.0
 bus = &"SFX"

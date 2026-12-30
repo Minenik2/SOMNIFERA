@@ -1,6 +1,8 @@
 extends Node
 
 signal combat_changed
+signal enemy_damaged(hp_damage: int, blocked: int, total_amount: int)
+signal player_damaged(hp_damage: int, blocked: int, total_amount: int)
 
 # Cards
 const BASIC_ATTACK = preload("uid://dc7q0hf0m6440")
@@ -87,20 +89,24 @@ func spend_arithmetica(card: BaseCardStrategy) -> bool:
 
 func apply_damage_to_enemy(amount: int):
 	var remaining: int = amount
+	var absorbed: int = 0
 	if enemy_defense > 0:
-		var absorbed: int = min(enemy_defense, remaining)
+		absorbed = min(enemy_defense, remaining)
 		enemy_defense -= absorbed
 		remaining -= absorbed
 	enemy_hp = maxi(0, enemy_hp - remaining)
+	enemy_damaged.emit(remaining, absorbed, amount)
 	combat_changed.emit()
 
 func apply_damage_to_player(amount: int):
 	var remaining: int = amount
+	var absorbed: int = 0
 	if player_defense > 0:
-		var absorbed: int = min(player_defense, remaining)
+		absorbed = min(player_defense, remaining)
 		player_defense -= absorbed
 		remaining -= absorbed
 	player_hp = maxi(0, player_hp - remaining)
+	player_damaged.emit(remaining, absorbed, amount)
 	combat_changed.emit()
 
 func gain_defense(amount: int):

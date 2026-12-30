@@ -57,10 +57,17 @@ func _is_mouse_inside() -> bool:
 func _on_card_played(card: cardUI):
 	if _playing or card.isPlayed:
 		return
-	if card.currentCard == null or not Database.can_play(card.currentCard):
+	if card.currentCard == null:
+		return
+	if not Database.can_play(card.currentCard):
+		card.show_insufficient_arithmetica()
 		return
 	_playing = true
-	Database.spend_arithmetica(card.currentCard)
+	if not Database.spend_arithmetica(card.currentCard):
+		_playing = false
+		card.show_insufficient_arithmetica()
+		return
+	AudioManager.play_card()
 	card.currentCard.playCard()
 	Database.discard_card(card.currentCard)
 	card.isPlayed = true

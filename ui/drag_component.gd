@@ -23,7 +23,6 @@ func _store_original_state():
 func _on_gui_input(event):
 	if event is InputEventMouseButton and card.currentState != card.CARDSTATES.DISPLAY:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			$"../cardPlay".play()
 			_start_drag(event.position)
 		elif not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			_stop_drag()
@@ -33,6 +32,14 @@ func _on_gui_input(event):
 			_drag(event.position)
 
 func _start_drag(mouse_pos: Vector2):
+	# Unaffordable cards cannot be dragged into the action zone.
+	var database: Variant = get_node_or_null("/root/Database")
+	if card.currentCard == null or database == null:
+		return
+	if not database.can_play(card.currentCard):
+		card.show_insufficient_arithmetica()
+		return
+
 	dragging = true
 	card.currentState = card.CARDSTATES.DRAGGING
 
