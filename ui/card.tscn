@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://de6wukwgf2t8k"]
+
+[ext_resource type="Script" uid="uid://d12v3t6wrfe5r" path="res://ui/card.gd" id="1_1dhi4"]
+[ext_resource type="Shader" uid="uid://bidfx1uhu31y3" path="res://shaders/blueOutline.gdshader" id="1_kjdrr"]
+[ext_resource type="Texture2D" uid="uid://bqqho868fbj03" path="res://art/cardArt/red.png" id="2_oiqpm"]
+[ext_resource type="Texture2D" uid="uid://cbgntks8aeywj" path="res://art/ui/uiBox.png" id="3_ltaug"]
+[ext_resource type="Script" uid="uid://dusodloe0tfrc" path="res://ui/on_hover_component.gd" id="4_oiqpm"]
+[ext_resource type="AudioStream" uid="uid://dos6fx5ntt0vc" path="res://audio/cardHover.ogg" id="5_ltaug"]
+[ext_resource type="Script" uid="uid://d0axo21s003g4" path="res://ui/fade_out_component.gd" id="6_6g8na"]
+[ext_resource type="Script" uid="uid://blapw27klnkum" path="res://ui/drag_component.gd" id="6_rd5dq"]
+[ext_resource type="AudioStream" uid="uid://d3dy1areiwxhg" path="res://audio/cardPlay.ogg" id="7_wlbru"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6u4wf"]
+texture = ExtResource("3_ltaug")
+texture_margin_left = 11.0
+texture_margin_top = 11.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
+modulate_color = Color(1, 1, 1, 0.24705882)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6g8na"]
+shader = ExtResource("1_kjdrr")
+shader_parameter/outline_size = 2.30000010925
+shader_parameter/outline_color = Color(0.2, 0.6, 1, 1)
+shader_parameter/wobble_strength = 11.142000529245
+shader_parameter/wobble_speed = 8.430000400425
+
+[node name="card" type="Control" unique_id=1562753877]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset_ratio = Vector2(0.5, 1)
+mouse_filter = 1
+script = ExtResource("1_1dhi4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=98420568]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -7
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=871095544]
+z_index = 1
+layout_mode = 2
+mouse_filter = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=2068908685]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="cardCost" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=393561408]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+text = "2"
+
+[node name="cardName" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=17335584]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 16
+text = "Card Name"
+vertical_alignment = 1
+
+[node name="Container" type="Control" parent="VBoxContainer" unique_id=1178813786]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Container" unique_id=1968351915]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+texture = ExtResource("2_oiqpm")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="cardDescription" type="RichTextLabel" parent="VBoxContainer/Container" unique_id=950174371]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -37.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 3
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_6u4wf")
+bbcode_enabled = true
+text = "Card text description"
+fit_content = true
+
+[node name="onHoverComponent" type="Node" parent="." unique_id=1258342194 node_paths=PackedStringArray("card")]
+script = ExtResource("4_oiqpm")
+card = NodePath("..")
+hover_offset = -50.0
+hover_scale = 1.4
+
+[node name="dragComponent" type="Node" parent="." unique_id=1293420704 node_paths=PackedStringArray("card")]
+script = ExtResource("6_rd5dq")
+card = NodePath("..")
+drag_rotation_strength = 24.0
+drag_smoothness = 0.03
+return_smoothness = 0.12
+
+[node name="fadeOutComponent" type="Node" parent="." unique_id=730416300 node_paths=PackedStringArray("card")]
+script = ExtResource("6_6g8na")
+card = NodePath("..")
+
+[node name="onHoverSound" type="AudioStreamPlayer" parent="." unique_id=85453641]
+stream = ExtResource("5_ltaug")
+volume_db = -20.0
+bus = &"SFX"
+
+[node name="cardPlay" type="AudioStreamPlayer" parent="." unique_id=1486672440]
+stream = ExtResource("7_wlbru")
+volume_db = -10.0
+pitch_scale = 2.1
+bus = &"SFX"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=383436044]
+visible = false
+z_index = 1
+material = SubResource("ShaderMaterial_6g8na")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

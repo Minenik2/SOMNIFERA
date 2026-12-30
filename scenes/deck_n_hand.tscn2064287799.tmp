@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bvd03e0ksnfj"]
+
+[ext_resource type="PackedScene" uid="uid://de6wukwgf2t8k" path="res://ui/card.tscn" id="1_lb4i6"]
+[ext_resource type="Script" uid="uid://do3uxmsv1q26g" path="res://ui/hand/hand_fan.gd" id="2_fmhf8"]
+
+[node name="DeckNHand" type="Control" unique_id=1029327177]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="hand" type="Control" parent="." unique_id=1320909040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="card" parent="hand" unique_id=2021856286 instance=ExtResource("1_lb4i6")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 218.0
+offset_top = 380.0
+offset_right = 418.0
+offset_bottom = 680.0
+
+[node name="card2" parent="hand" unique_id=1865475951 instance=ExtResource("1_lb4i6")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 218.0
+offset_top = 380.0
+offset_right = 418.0
+offset_bottom = 680.0
+
+[node name="HandFan" type="Node" parent="hand" unique_id=2069476945 node_paths=PackedStringArray("hand")]
+script = ExtResource("2_fmhf8")
+hand = NodePath("..")

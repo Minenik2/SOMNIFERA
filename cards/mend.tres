@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HealCardStrategy" format=3 uid="uid://ch45avk55j4hl"]
+
+[ext_resource type="Script" uid="uid://hxthv3a3zmf8m" path="res://cards/HealCardStrategy.gd" id="1_mend"]
+
+[resource]
+script = ExtResource("1_mend")
+heal_amount = 4
+arithmetica_cost = 1
+card_name = "Mend"
+card_description = "Heal [color=#8fe08a]4[/color] HP"
+metadata/_custom_type_script = "uid://hxthv3a3zmf8m"

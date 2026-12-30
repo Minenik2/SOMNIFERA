@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bvd03e0ksnfj"]
+
+[ext_resource type="PackedScene" uid="uid://de6wukwgf2t8k" path="res://ui/card.tscn" id="1_lb4i6"]
+[ext_resource type="Script" uid="uid://do3uxmsv1q26g" path="res://ui/hand/hand_fan.gd" id="2_fmhf8"]
+
+[node name="DeckNHand" type="Control" unique_id=1029327177]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="hand" type="Control" parent="." unique_id=1320909040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HandHolder" type="Control" parent="hand" unique_id=1018274818]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="card" parent="hand/HandHolder" unique_id=2021856286 instance=ExtResource("1_lb4i6")]
+layout_mode = 1
+offset_left = -100.0
+offset_top = -150.0
+offset_right = 100.0
+offset_bottom = 150.0
+
+[node name="card2" parent="hand/HandHolder" unique_id=1865475951 instance=ExtResource("1_lb4i6")]
+layout_mode = 1
+offset_left = -100.0
+offset_top = -150.0
+offset_right = 100.0
+offset_bottom = 150.0
+
+[node name="card3" parent="hand/HandHolder" unique_id=1562753877 instance=ExtResource("1_lb4i6")]
+layout_mode = 1
+offset_left = -100.0
+offset_top = -150.0
+offset_right = 100.0
+offset_bottom = 150.0
+
+[node name="card4" parent="hand/HandHolder" unique_id=555683517 instance=ExtResource("1_lb4i6")]
+layout_mode = 1
+offset_left = -100.0
+offset_top = -150.0
+offset_right = 100.0
+offset_bottom = 150.0
+
+[node name="card5" parent="hand/HandHolder" unique_id=1696330924 instance=ExtResource("1_lb4i6")]
+layout_mode = 1
+offset_left = -100.0
+offset_top = -150.0
+offset_right = 100.0
+offset_bottom = 150.0
+
+[node name="card6" parent="hand/HandHolder" unique_id=909809262 instance=ExtResource("1_lb4i6")]
+layout_mode = 1
+offset_left = -100.0
+offset_top = -150.0
+offset_right = 100.0
+offset_bottom = 150.0
+
+[node name="HandFan" type="Node" parent="hand" unique_id=2069476945 node_paths=PackedStringArray("hand")]
+script = ExtResource("2_fmhf8")
+hand = NodePath("../HandHolder")
+rotation_strength = 12.0

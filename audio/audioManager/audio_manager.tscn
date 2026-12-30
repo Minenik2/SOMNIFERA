@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://nng8xjwuo33y"]
+
+[ext_resource type="Script" uid="uid://ciasf0sdjnpmv" path="res://audio/audioManager/audio_manager.gd" id="1_vwd0j"]
+[ext_resource type="AudioStream" uid="uid://d3dy1areiwxhg" path="res://audio/cardPlay.ogg" id="2_dpd6d"]
+[ext_resource type="AudioStream" uid="uid://bo57usxmtwgx5" path="res://audio/music/aurora.wav" id="2_uhf0o"]
+[ext_resource type="AudioStream" uid="uid://cruxsxnmtrotx" path="res://audio/music/hife.wav" id="3_3foob"]
+[ext_resource type="AudioStream" uid="uid://jsctqunpcxu0" path="res://audio/music/tore.wav" id="4_aen41"]
+[ext_resource type="AudioStream" uid="uid://cdtv6hej8lvn1" path="res://audio/music/ture.wav" id="5_5hqcd"]
+
+[node name="AudioManager" type="AudioStreamPlayer" unique_id=407594726 node_paths=PackedStringArray("music_player")]
+volume_db = -30.0
+bus = &"Music"
+script = ExtResource("1_vwd0j")
+music_player = NodePath(".")
+songs = Array[AudioStream]([ExtResource("2_uhf0o"), ExtResource("3_3foob"), ExtResource("4_aen41"), ExtResource("5_5hqcd")])
+
+[node name="menuHit" type="AudioStreamPlayer" parent="." unique_id=378789380]
+stream = ExtResource("2_dpd6d")
+volume_db = -10.0
+pitch_scale = 2.1
+bus = &"SFX"

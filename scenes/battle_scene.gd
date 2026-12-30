@@ -1,0 +1,47 @@
+extends Control
+class_name BattleScene
+
+@onready var add_card_component: AddCardComponent = $CanvasLayer/DeckNHand/hand/addCardComponent
+@onready var hand_holder: Control = $CanvasLayer/DeckNHand/hand/HandHolder
+@onready var player_hp_bar: TextureProgressBar = $CanvasLayer/HBoxContainer/playerCon/playerHP
+@onready var enemy_hp_bar: TextureProgressBar = $CanvasLayer/HBoxContainer/enemyCon/enemyHP
+@onready var cost_label: Label = $CanvasLayer/arithmeticaCost/costLabel
+@onready var draw_count_label: Label = $CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer/deckVbox/Label
+@onready var hand_count_label: Label = $CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer/handvbox/Label
+@onready var player_defense_label: Label = $CanvasLayer/HBoxContainer/playerCon/playerDefense
+@onready var enemy_defense_label: Label = $CanvasLayer/HBoxContainer/enemyCon/enemyDefense
+@onready var enemy_intent_label: Label = $CanvasLayer/HBoxContainer/enemyCon/enemyIntent
+@onready var end_turn_button: Button = $CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/EndTurnButton
+
+func _ready():
+	Database.combat_changed.connect(refresh_ui)
+	end_turn_button.pressed.connect(_on_end_turn)
+	refresh_ui()
+
+func refresh_ui():
+	player_hp_bar.max_value = Database.player_max_hp
+	player_hp_bar.value = Database.player_hp
+	enemy_hp_bar.max_value = Database.enemy_max_hp
+	enemy_hp_bar.value = Database.enemy_hp
+	cost_label.text = "%d / %d" % [Database.arithmetica, Database.arithmetica_max]
+	draw_count_label.text = str(Database.playerDrawPile.size())
+	hand_count_label.text = "%d/%d" % [Database.playerHandCount, Database.playerMaxHandCount]
+	player_defense_label.text = "🛡 %d" % Database.player_defense if Database.player_defense > 0 else ""
+	enemy_defense_label.text = "🛡 %d" % Database.enemy_defense if Database.enemy_defense > 0 else ""
+	enemy_intent_label.text = "⚔ %d" % Database.enemy_intent_damage
+
+func _on_end_turn():
+	# Discard the remaining hand, let the enemy strike, then draw 5.
+	# Detach each card from HandHolder *before* queue_free(): queue_free()
+	# only deletes at the end of the frame, so the just-drawn cards would
+	# otherwise be fanned together with the discarded ones (a 10-card
+	# fan) and, once those are freed, sit in the rightmost 5 slots --
+	# off-centre and asymmetric.
+	for child in hand_holder.get_children():
+		if child is cardUI and not child.isPlayed:
+			Database.discard_card(child.currentCard)
+			hand_holder.remove_child(child)
+			child.queue_free()
+	Database.end_turn()
+	add_card_component.draw_cards(5)
+	refresh_ui()

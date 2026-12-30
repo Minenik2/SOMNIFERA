@@ -1,0 +1,388 @@
+[gd_scene format=3 uid="uid://bacvlrwph35ij"]
+
+[ext_resource type="Texture2D" uid="uid://cgng67g6myaec" path="res://art/ui/particle.png" id="2_8qdv8"]
+[ext_resource type="Shader" uid="uid://bwplcl6ilj2u" path="res://shaders/cthulu.gdshader" id="2_rca61"]
+[ext_resource type="Script" uid="uid://b7b75v3qqn3ua" path="res://scenes/deck_n_hand.gd" id="2_sjku2"]
+[ext_resource type="Texture2D" uid="uid://crs2w5xu0x2l6" path="res://art/envi/purpleverbackground.jpg" id="3_rca61"]
+[ext_resource type="Script" uid="uid://do3uxmsv1q26g" path="res://ui/hand/hand_fan.gd" id="4_jrwob"]
+[ext_resource type="Script" uid="uid://d0g5lxp1fypir" path="res://ui/hand/add_card_component.gd" id="5_porms"]
+[ext_resource type="Script" uid="uid://coqwnstoj346c" path="res://addons/tooltips_pro/scripts/tooltip_trigger.gd" id="6_1i8jf"]
+[ext_resource type="Texture2D" uid="uid://dig6nytnfqsqu" path="res://art/bars/hp_bar.png" id="7_3oc74"]
+[ext_resource type="Texture2D" uid="uid://vrqyf5kbxo4q" path="res://art/ui/hand1.png" id="7_svpld"]
+[ext_resource type="Texture2D" uid="uid://spf0r2e6oici" path="res://art/bars/hp_bar_over.png" id="8_0gp0h"]
+[ext_resource type="Texture2D" uid="uid://dqwfjguyna7kf" path="res://art/ui/deck.png" id="8_0hs4o"]
+[ext_resource type="Script" uid="uid://susd6tcf4x46" path="res://ui/deck/textureButton.gd" id="9_g6hvt"]
+[ext_resource type="Texture2D" uid="uid://4cqxli4iwnl5" path="res://art/bars/hp_bar_progress.png" id="9_g72on"]
+[ext_resource type="Script" uid="uid://d1wxxnsfsv0d2" path="res://scenes/action_area.gd" id="10_0gp0h"]
+[ext_resource type="Texture2D" uid="uid://dcyvmlfg8wl1y" path="res://art/ui/deckHover1.png" id="10_y8gcu"]
+[ext_resource type="Texture2D" uid="uid://r1hovqgu4voi" path="res://art/ui/deckHover2.png" id="11_31luo"]
+[ext_resource type="Script" uid="uid://7fwspjcfx2t6" path="res://ui/deck/deck_ui.gd" id="19_dm2tv"]
+[ext_resource type="Script" uid="uid://dd4v30uant3w5" path="res://scenes/battle_scene.gd" id="20_battle"]
+
+[sub_resource type="Curve" id="Curve_8qdv8"]
+_data = [Vector2(0, 1), 0.0, -1.4222221, 0, 0, Vector2(0.21910113, 0.75280905), 0.0, 0.0, 0, 0, Vector2(0.8314607, 0.41573036), 0.0, 0.0, 0, 0, Vector2(1, 0.15730345), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8qdv8"]
+shader = ExtResource("2_rca61")
+shader_parameter/wobble_strength = 4.0
+shader_parameter/pulse_strength = 2.0
+shader_parameter/speed = 1.2
+shader_parameter/jitter_strength = 1.0
+
+[node name="battleScene" type="Control" unique_id=1604799157]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("20_battle")
+metadata/_custom_type_script = "uid://d12v3t6wrfe5r"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1422232354]
+
+[node name="DeckNHand" type="Control" parent="CanvasLayer" unique_id=1029327177]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_sjku2")
+
+[node name="hand" type="Control" parent="CanvasLayer/DeckNHand" unique_id=1320909040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HandHolder" type="Control" parent="CanvasLayer/DeckNHand/hand" unique_id=1018274818]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HandFan" type="Node" parent="CanvasLayer/DeckNHand/hand" unique_id=2069476945 node_paths=PackedStringArray("hand")]
+script = ExtResource("4_jrwob")
+hand = NodePath("../HandHolder")
+arc_height = -30.0
+rotation_strength = 12.0
+baseline_y = -300.0
+arrange_duration = 0.1
+
+[node name="addCardComponent" type="Node" parent="CanvasLayer/DeckNHand/hand" unique_id=1611102364 node_paths=PackedStringArray("hand", "hand_fan")]
+script = ExtResource("5_porms")
+hand = NodePath("../HandHolder")
+hand_fan = NodePath("../HandFan")
+
+[node name="PanelContainer" type="MarginContainer" parent="CanvasLayer/DeckNHand" unique_id=449481472]
+z_index = 60
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -182.0
+offset_top = -157.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/DeckNHand/PanelContainer" unique_id=841658706]
+layout_mode = 2
+
+[node name="EndTurnButton" type="Button" parent="CanvasLayer/DeckNHand/PanelContainer/VBoxContainer" unique_id=1964099203]
+layout_mode = 2
+text = "End"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/DeckNHand/PanelContainer/VBoxContainer" unique_id=783487556]
+layout_mode = 2
+
+[node name="handvbox" type="VBoxContainer" parent="CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1340884049]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_constants/separation = -25
+alignment = 2
+
+[node name="hand" type="TextureRect" parent="CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer/handvbox" unique_id=1405840755]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("7_svpld")
+stretch_mode = 6
+script = ExtResource("6_1i8jf")
+tooltip_template_path = "res://addons/tooltips_pro/examples/tooltip_templates/FirstTooltipTemplate.tscn"
+origin = 3
+overflow_mode = 2
+tooltip_strings = Array[String](["Hand Size[color=#a692b0]
+The default maximum hand size is 10.
+No more cards will be drawn when the hand size is full.[/color]"])
+
+[node name="Label" type="Label" parent="CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer/handvbox" unique_id=1980759144]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "3/10"
+
+[node name="deckVbox" type="VBoxContainer" parent="CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1561181041]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -40
+
+[node name="deck" type="TextureRect" parent="CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer/deckVbox" unique_id=1399215398]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("8_0hs4o")
+stretch_mode = 5
+script = ExtResource("9_g6hvt")
+texture_normal = ExtResource("10_y8gcu")
+texture_hover = ExtResource("11_31luo")
+
+[node name="Label" type="Label" parent="CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer/deckVbox" unique_id=8884950]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+text = "12"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="CanvasLayer" unique_id=1458280140]
+position = Vector2(410, -11)
+amount = 99
+texture = ExtResource("2_8qdv8")
+preprocess = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(400, 1)
+direction = Vector2(0.3, 1)
+spread = 0.0
+initial_velocity_min = 140.0
+initial_velocity_max = 220.0
+linear_accel_min = 29.17
+linear_accel_max = 58.33
+scale_amount_min = 0.2
+scale_amount_curve = SubResource("Curve_8qdv8")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2002728632]
+z_index = -100
+material = SubResource("ShaderMaterial_8qdv8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_rca61")
+
+[node name="arithmeticaCost" type="PanelContainer" parent="CanvasLayer" unique_id=1830991821 node_paths=PackedStringArray("overflow_element_node")]
+z_index = 100
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+offset_right = 22.0
+grow_vertical = 0
+script = ExtResource("6_1i8jf")
+tooltip_template_path = "res://addons/tooltips_pro/examples/tooltip_templates/FirstTooltipTemplate.tscn"
+tooltip_alignment = 2
+origin = 3
+overflow_mode = 2
+overflow_bounds = 1
+overflow_element_node = NodePath("../tooltips")
+tooltip_strings = Array[String](["Arithmetica[color=#a692b0]
+Cards spend arithmetica. 
+Unused arithmetica doesn't carry over. 
+Arithmetica is fully restored at each turn start.[/color]"])
+
+[node name="costLabel" type="Label" parent="CanvasLayer/arithmeticaCost" unique_id=207344381]
+layout_mode = 2
+text = "4 / 4"
+
+[node name="tooltips" type="Control" parent="CanvasLayer" unique_id=170539769]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1712062752]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -108.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="playerCon" type="VBoxContainer" parent="CanvasLayer/HBoxContainer" unique_id=913266451]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HBoxContainer/playerCon" unique_id=402076785]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+texture = ExtResource("7_svpld")
+stretch_mode = 5
+
+[node name="name" type="Label" parent="CanvasLayer/HBoxContainer/playerCon" unique_id=998482052]
+layout_mode = 2
+text = "Player"
+horizontal_alignment = 1
+
+[node name="playerDefense" type="Label" parent="CanvasLayer/HBoxContainer/playerCon" unique_id=900000001]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="playerHP" type="TextureProgressBar" parent="CanvasLayer/HBoxContainer/playerCon" unique_id=1952157203]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+nine_patch_stretch = true
+stretch_margin_left = 6
+stretch_margin_top = 6
+stretch_margin_right = 6
+stretch_margin_bottom = 6
+texture_under = ExtResource("7_3oc74")
+texture_over = ExtResource("8_0gp0h")
+texture_progress = ExtResource("9_g72on")
+
+[node name="enemyCon" type="VBoxContainer" parent="CanvasLayer/HBoxContainer" unique_id=1903647914]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=2061049084]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+texture = ExtResource("7_svpld")
+stretch_mode = 5
+
+[node name="name" type="Label" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=658865013]
+layout_mode = 2
+text = "Enemy"
+horizontal_alignment = 1
+
+[node name="enemyDefense" type="Label" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=900000002]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="enemyIntent" type="Label" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=900000003]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "⚔ 4"
+horizontal_alignment = 1
+
+[node name="enemyHP" type="TextureProgressBar" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=1584071133]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+nine_patch_stretch = true
+stretch_margin_left = 6
+stretch_margin_top = 6
+stretch_margin_right = 6
+stretch_margin_bottom = 6
+texture_under = ExtResource("7_3oc74")
+texture_over = ExtResource("8_0gp0h")
+texture_progress = ExtResource("9_g72on")
+
+[node name="actionArea" type="Control" parent="CanvasLayer" unique_id=555883791]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.7)
+mouse_filter = 1
+script = ExtResource("10_0gp0h")
+
+[node name="deckPiles" type="Control" parent="CanvasLayer" unique_id=904000456]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeckUI" type="VBoxContainer" parent="CanvasLayer/deckPiles" unique_id=1014068412]
+z_index = 120
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("19_dm2tv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/deckPiles/DeckUI" unique_id=1633235132]
+layout_mode = 2
+
+[node name="drawPile" type="Button" parent="CanvasLayer/deckPiles/DeckUI/HBoxContainer" unique_id=2002528588]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Draw pile"
+
+[node name="discardPile" type="Button" parent="CanvasLayer/deckPiles/DeckUI/HBoxContainer" unique_id=1623601428]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Discard Pile"
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/deckPiles/DeckUI" unique_id=708966226]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/deckPiles/DeckUI/PanelContainer" unique_id=1361898147]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="cardContainer" type="GridContainer" parent="CanvasLayer/deckPiles/DeckUI/PanelContainer/ScrollContainer" unique_id=1460324311]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+
+[node name="deck" type="TextureRect" parent="CanvasLayer/deckPiles" unique_id=1315630367]
+z_index = 121
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -113.0
+offset_top = -116.0
+offset_right = -3.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_vertical = 3
+texture = ExtResource("8_0hs4o")
+stretch_mode = 5
+script = ExtResource("9_g6hvt")
+texture_normal = ExtResource("10_y8gcu")
+texture_hover = ExtResource("11_31luo")
+
+[node name="playerActionHelper" type="Node" parent="." unique_id=2123640458]
+
+[node name="enemyActionHelper" type="Node" parent="." unique_id=1209028766]
+
+[connection signal="deckPressed" from="CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer/deckVbox/deck" to="CanvasLayer/deckPiles/DeckUI" method="_on_deck_deck_pressed"]
+[connection signal="gui_input" from="CanvasLayer/actionArea" to="CanvasLayer/actionArea" method="_on_gui_input"]
+[connection signal="mouse_entered" from="CanvasLayer/actionArea" to="CanvasLayer/actionArea" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/actionArea" to="CanvasLayer/actionArea" method="_on_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/deckPiles/DeckUI/HBoxContainer/drawPile" to="CanvasLayer/deckPiles/DeckUI" method="showDrawPile"]
+[connection signal="pressed" from="CanvasLayer/deckPiles/DeckUI/HBoxContainer/discardPile" to="CanvasLayer/deckPiles/DeckUI" method="showDiscardPile"]
+[connection signal="deckPressed" from="CanvasLayer/deckPiles/deck" to="CanvasLayer/deckPiles/DeckUI" method="_on_deck_deck_pressed"]

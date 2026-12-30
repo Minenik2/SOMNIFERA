@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DefenseCardStrategy" format=3 uid="uid://bn85l1v3qwaun"]
+
+[ext_resource type="Script" uid="uid://xaji0y6dpbhsa" path="res://cards/DefenseCardStrategy.gd" id="1_guard"]
+
+[resource]
+script = ExtResource("1_guard")
+defense = 4
+arithmetica_cost = 1
+card_name = "Guard"
+card_description = "Gain [color=#7fb3ff]4[/color] defense"
+metadata/_custom_type_script = "uid://xaji0y6dpbhsa"

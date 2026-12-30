@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AttackCardStrategy" format=3 uid="uid://dbudy5pm7qgm5"]
+
+[ext_resource type="Script" uid="uid://bkuw5d25r5aw7" path="res://cards/AttackCardStrategy.gd" id="1_heavy"]
+
+[resource]
+script = ExtResource("1_heavy")
+damage = 6
+arithmetica_cost = 2
+card_name = "Heavy Blow"
+card_description = "Deal [color=red]6[/color] damage"
+metadata/_custom_type_script = "uid://bkuw5d25r5aw7"

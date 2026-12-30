@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://de865p8athxvr"]
+
+[ext_resource type="Script" uid="uid://ixs2o0jr6jjg" path="res://addons/tooltips_pro/scripts/tooltip_template.gd" id="1_jw8g1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8d14j"]
+
+[node name="FirstTooltipTemplate" type="PanelContainer" unique_id=48493056 node_paths=PackedStringArray("content_labels") groups=["tooltips"]]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jw8g1")
+can_lock = false
+content_labels = [NodePath("RichTextLabel")]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1269570685]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_8d14j")
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0

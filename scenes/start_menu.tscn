@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://cd72plymqqwmg"]
+
+[ext_resource type="Script" uid="uid://cqj7tmgxrjktt" path="res://scenes/start_menu.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://bwplcl6ilj2u" path="res://shaders/cthulu.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" uid="uid://crs2w5xu0x2l6" path="res://art/envi/purpleverbackground.jpg" id="3_bg"]
+[ext_resource type="Texture2D" uid="uid://cgng67g6myaec" path="res://art/ui/particle.png" id="4_particle"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("2_shader")
+shader_parameter/wobble_strength = 4.0
+shader_parameter/pulse_strength = 2.0
+shader_parameter/speed = 1.2
+shader_parameter/jitter_strength = 1.0
+
+[sub_resource type="Curve" id="Curve_particles"]
+_data = [Vector2(0, 1), 0.0, -1.4222221, 0, 0, Vector2(0.21910113, 0.75280905), 0.0, 0.0, 0, 0, Vector2(0.8314607, 0.41573036), 0.0, 0.0, 0, 0, Vector2(1, 0.15730345), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="StartMenu" type="Control" unique_id=1469999365]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=603192731]
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2112161149]
+position = Vector2(410, -11)
+amount = 99
+texture = ExtResource("4_particle")
+preprocess = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(400, 1)
+direction = Vector2(0.3, 1)
+spread = 0.0
+initial_velocity_min = 140.0
+initial_velocity_max = 220.0
+linear_accel_min = 29.17
+linear_accel_max = 58.33
+scale_amount_min = 0.2
+scale_amount_curve = SubResource("Curve_particles")
+
+[node name="DimOverlay" type="ColorRect" parent="." unique_id=1516503237]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.02, 0.08, 0.35)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=787567452]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenu" type="VBoxContainer" parent="CenterContainer" unique_id=2051794031]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainMenu" unique_id=1188134629]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "SOMNIFERA"
+horizontal_alignment = 1
+
+[node name="ButtonsPanel" type="PanelContainer" parent="CenterContainer/MainMenu" unique_id=172657031]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="CenterContainer/MainMenu/ButtonsPanel" unique_id=1991692166]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="StartButton" type="Button" parent="CenterContainer/MainMenu/ButtonsPanel/ButtonsVBox" unique_id=896710998]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Start Game"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/MainMenu/ButtonsPanel/ButtonsVBox" unique_id=163237502]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MainMenu/ButtonsPanel/ButtonsVBox" unique_id=1590936570]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Quit"
+
+[node name="SettingsPanel" type="PanelContainer" parent="CenterContainer" unique_id=1717191545]
+visible = false
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="SettingsVBox" type="VBoxContainer" parent="CenterContainer/SettingsPanel" unique_id=221333921]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SettingsTitle" type="Label" parent="CenterContainer/SettingsPanel/SettingsVBox" unique_id=2013469072]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="MasterRow" type="HBoxContainer" parent="CenterContainer/SettingsPanel/SettingsVBox" unique_id=951239951]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MasterLabel" type="Label" parent="CenterContainer/SettingsPanel/SettingsVBox/MasterRow" unique_id=1191048869]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="CenterContainer/SettingsPanel/SettingsVBox/MasterRow" unique_id=653577370]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicRow" type="HBoxContainer" parent="CenterContainer/SettingsPanel/SettingsVBox" unique_id=1507310703]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MusicLabel" type="Label" parent="CenterContainer/SettingsPanel/SettingsVBox/MusicRow" unique_id=386288729]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/SettingsPanel/SettingsVBox/MusicRow" unique_id=1548151744]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxRow" type="HBoxContainer" parent="CenterContainer/SettingsPanel/SettingsVBox" unique_id=273691050]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SfxLabel" type="Label" parent="CenterContainer/SettingsPanel/SettingsVBox/SfxRow" unique_id=1968784062]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SFX"
+
+[node name="SfxSlider" type="HSlider" parent="CenterContainer/SettingsPanel/SettingsVBox/SfxRow" unique_id=744800589]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="FullscreenRow" type="HBoxContainer" parent="CenterContainer/SettingsPanel/SettingsVBox" unique_id=7644062]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FullscreenLabel" type="Label" parent="CenterContainer/SettingsPanel/SettingsVBox/FullscreenRow" unique_id=1024110320]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Fullscreen"
+
+[node name="FullscreenCheck" type="CheckButton" parent="CenterContainer/SettingsPanel/SettingsVBox/FullscreenRow" unique_id=56010082]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="BackButton" type="Button" parent="CenterContainer/SettingsPanel/SettingsVBox" unique_id=934375510]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Back"

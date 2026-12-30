@@ -1,0 +1,236 @@
+[gd_scene format=3 uid="uid://bvd03e0ksnfj"]
+
+[ext_resource type="Script" uid="uid://b7b75v3qqn3ua" path="res://scenes/deck_n_hand.gd" id="1_2c0dr"]
+[ext_resource type="PackedScene" uid="uid://de6wukwgf2t8k" path="res://ui/card.tscn" id="1_lb4i6"]
+[ext_resource type="Script" uid="uid://do3uxmsv1q26g" path="res://ui/hand/hand_fan.gd" id="2_fmhf8"]
+[ext_resource type="Script" uid="uid://coqwnstoj346c" path="res://addons/tooltips_pro/scripts/tooltip_trigger.gd" id="3_2c0dr"]
+[ext_resource type="Texture2D" uid="uid://dqwfjguyna7kf" path="res://art/ui/deck.png" id="3_8h5ks"]
+[ext_resource type="Texture2D" uid="uid://vrqyf5kbxo4q" path="res://art/ui/hand1.png" id="3_wowvp"]
+[ext_resource type="Script" uid="uid://d0g5lxp1fypir" path="res://ui/hand/add_card_component.gd" id="4_ia5nw"]
+[ext_resource type="Script" uid="uid://susd6tcf4x46" path="res://ui/deck/textureButton.gd" id="4_q0ww4"]
+[ext_resource type="Texture2D" uid="uid://dcyvmlfg8wl1y" path="res://art/ui/deckHover1.png" id="5_cb8sc"]
+[ext_resource type="Texture2D" uid="uid://r1hovqgu4voi" path="res://art/ui/deckHover2.png" id="6_dkwv7"]
+[ext_resource type="Script" uid="uid://7fwspjcfx2t6" path="res://ui/deck/deck_ui.gd" id="11_m5adi"]
+
+[node name="DeckNHand" type="Control" unique_id=1029327177]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_2c0dr")
+
+[node name="hand" type="Control" parent="." unique_id=1320909040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HandHolder" type="Control" parent="hand" unique_id=1018274818]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="card" parent="hand/HandHolder" unique_id=2021856286 instance=ExtResource("1_lb4i6")]
+layout_mode = 1
+offset_left = -100.0
+offset_top = -150.0
+offset_right = 100.0
+offset_bottom = 150.0
+
+[node name="HandFan" type="Node" parent="hand" unique_id=2069476945 node_paths=PackedStringArray("hand")]
+script = ExtResource("2_fmhf8")
+hand = NodePath("../HandHolder")
+arc_height = -30.0
+rotation_strength = 12.0
+baseline_y = -300.0
+arrange_duration = 0.1
+
+[node name="addCardComponent" type="Node" parent="hand" unique_id=1611102364 node_paths=PackedStringArray("hand", "hand_fan")]
+script = ExtResource("4_ia5nw")
+hand = NodePath("../HandHolder")
+hand_fan = NodePath("../HandFan")
+
+[node name="PanelContainer" type="MarginContainer" parent="." unique_id=449481472]
+z_index = 10
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -182.0
+offset_top = -157.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=841658706]
+layout_mode = 2
+
+[node name="EndTurnButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1964099203]
+layout_mode = 2
+text = "End"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=783487556]
+layout_mode = 2
+
+[node name="handvbox" type="VBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1340884049]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_constants/separation = -25
+alignment = 2
+
+[node name="hand" type="TextureRect" parent="PanelContainer/VBoxContainer/HBoxContainer/handvbox" unique_id=1405840755]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("3_wowvp")
+stretch_mode = 6
+script = ExtResource("3_2c0dr")
+tooltip_template_path = "res://addons/tooltips_pro/examples/tooltip_templates/FirstTooltipTemplate.tscn"
+origin = 3
+overflow_mode = 2
+tooltip_strings = Array[String](["Hand Size[color=#a692b0]
+The default maximum hand size is 10.
+No more cards will be drawn when the hand size is full.[/color]"])
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/handvbox" unique_id=1980759144]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "3/10"
+
+[node name="deckVbox" type="VBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1561181041]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -40
+
+[node name="deck" type="TextureRect" parent="PanelContainer/VBoxContainer/HBoxContainer/deckVbox" unique_id=1399215398]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_8h5ks")
+stretch_mode = 5
+script = ExtResource("4_q0ww4")
+texture_normal = ExtResource("5_cb8sc")
+texture_hover = ExtResource("6_dkwv7")
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/deckVbox" unique_id=8884950]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+text = "12"
+
+[node name="deckPiles" type="Control" parent="." unique_id=904000456]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeckUI" type="VBoxContainer" parent="deckPiles" unique_id=1014068412]
+z_index = 120
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_m5adi")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="deckPiles/DeckUI" unique_id=1633235132]
+layout_mode = 2
+
+[node name="drawPile" type="Button" parent="deckPiles/DeckUI/HBoxContainer" unique_id=2002528588]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Draw pile"
+
+[node name="discardPile" type="Button" parent="deckPiles/DeckUI/HBoxContainer" unique_id=1623601428]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Discard Pile"
+
+[node name="PanelContainer" type="PanelContainer" parent="deckPiles/DeckUI" unique_id=708966226]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="deckPiles/DeckUI/PanelContainer" unique_id=1361898147]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="GridContainer" type="GridContainer" parent="deckPiles/DeckUI/PanelContainer/ScrollContainer" unique_id=1460324311]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+
+[node name="card" parent="deckPiles/DeckUI/PanelContainer/ScrollContainer/GridContainer" unique_id=1562753877 instance=ExtResource("1_lb4i6")]
+layout_mode = 2
+
+[node name="card2" parent="deckPiles/DeckUI/PanelContainer/ScrollContainer/GridContainer" unique_id=187386657 instance=ExtResource("1_lb4i6")]
+layout_mode = 2
+
+[node name="card3" parent="deckPiles/DeckUI/PanelContainer/ScrollContainer/GridContainer" unique_id=413192650 instance=ExtResource("1_lb4i6")]
+layout_mode = 2
+
+[node name="card4" parent="deckPiles/DeckUI/PanelContainer/ScrollContainer/GridContainer" unique_id=1593509938 instance=ExtResource("1_lb4i6")]
+layout_mode = 2
+
+[node name="card5" parent="deckPiles/DeckUI/PanelContainer/ScrollContainer/GridContainer" unique_id=1641341161 instance=ExtResource("1_lb4i6")]
+layout_mode = 2
+
+[node name="card6" parent="deckPiles/DeckUI/PanelContainer/ScrollContainer/GridContainer" unique_id=1945549380 instance=ExtResource("1_lb4i6")]
+layout_mode = 2
+
+[node name="card7" parent="deckPiles/DeckUI/PanelContainer/ScrollContainer/GridContainer" unique_id=1084134737 instance=ExtResource("1_lb4i6")]
+layout_mode = 2
+
+[node name="card8" parent="deckPiles/DeckUI/PanelContainer/ScrollContainer/GridContainer" unique_id=174405616 instance=ExtResource("1_lb4i6")]
+layout_mode = 2
+
+[node name="card9" parent="deckPiles/DeckUI/PanelContainer/ScrollContainer/GridContainer" unique_id=1318105429 instance=ExtResource("1_lb4i6")]
+layout_mode = 2
+
+[node name="deck" type="TextureRect" parent="deckPiles" unique_id=1315630367]
+z_index = 121
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -113.0
+offset_top = -116.0
+offset_right = -3.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_vertical = 3
+texture = ExtResource("3_8h5ks")
+stretch_mode = 5
+script = ExtResource("4_q0ww4")
+texture_normal = ExtResource("5_cb8sc")
+texture_hover = ExtResource("6_dkwv7")
+
+[connection signal="deckPressed" from="PanelContainer/VBoxContainer/HBoxContainer/deckVbox/deck" to="deckPiles/DeckUI" method="_on_deck_deck_pressed"]
+[connection signal="deckPressed" from="deckPiles/deck" to="deckPiles/DeckUI" method="_on_deck_deck_pressed"]
