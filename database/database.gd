@@ -17,6 +17,7 @@ var playerHandCount: int = 0
 var playerMaxHandCount: int = 10
 
 # Combat state
+var current_enemy: Enemy
 var player_max_hp: int = 30
 var player_hp: int = 30
 var enemy_max_hp: int = 20
@@ -29,6 +30,20 @@ var enemy_intent_damage: int = 4
 
 func _ready():
 	build_starter_deck()
+
+
+func set_enemy(enemy: Enemy) -> void:
+	if enemy == null:
+		return
+
+	enemy.initialize()
+	current_enemy = enemy
+	enemy_max_hp = enemy.max_hp
+	enemy_hp = enemy.current_hp
+	enemy_intent_damage = enemy.attack_power
+	enemy_defense = 0
+	combat_changed.emit()
+
 
 func build_starter_deck():
 	playerDrawPile = [

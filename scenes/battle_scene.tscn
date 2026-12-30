@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://dd4v30uant3w5" path="res://scenes/battle_scene.gd" id="20_battle"]
 [ext_resource type="Texture2D" uid="uid://b026o068fswsp" path="res://art/ui/attack_icon.png" id="21_atk"]
 [ext_resource type="Texture2D" uid="uid://bcsq7le6x0r3o" path="res://art/ui/defense_icon.png" id="22_def"]
+[ext_resource type="Script" uid="uid://bl5muf217wic5" path="res://scenes/enemy_loader.gd" id="23_enemy_loader"]
 
 [sub_resource type="Curve" id="Curve_8qdv8"]
 _data = [Vector2(0, 1), 0.0, -1.4222221, 0, 0, Vector2(0.21910113, 0.75280905), 0.0, 0.0, 0, 0, Vector2(0.8314607, 0.41573036), 0.0, 0.0, 0, 0, Vector2(1, 0.15730345), 0.0, 0.0, 0, 0]
@@ -37,6 +38,9 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("20_battle")
 metadata/_custom_type_script = "uid://d12v3t6wrfe5r"
+
+[node name="EnemyLoader" type="Node" parent="."]
+script = ExtResource("23_enemy_loader")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1422232354]
 

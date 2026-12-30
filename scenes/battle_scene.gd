@@ -6,6 +6,8 @@ class_name BattleScene
 @onready var hand_holder: Control = $CanvasLayer/DeckNHand/hand/HandHolder
 @onready var player_sprite: TextureRect = $CanvasLayer/HBoxContainer/playerCon/TextureRect
 @onready var enemy_sprite: TextureRect = $CanvasLayer/HBoxContainer/enemyCon/TextureRect
+@onready var enemy_name_label: Label = $CanvasLayer/HBoxContainer/enemyCon/name
+@onready var enemy_loader: EnemyLoader = $EnemyLoader
 @onready var player_hp_bar: TextureProgressBar = $CanvasLayer/HBoxContainer/playerCon/playerHPRow/playerHP
 @onready var player_hp_label: Label = $CanvasLayer/HBoxContainer/playerCon/playerHPRow/playerHP/HPLabel
 @onready var enemy_hp_bar: TextureProgressBar = $CanvasLayer/HBoxContainer/enemyCon/enemyHPRow/enemyHP
@@ -21,6 +23,7 @@ class_name BattleScene
 @onready var end_turn_button: Button = $CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/EndTurnButton
 
 func _ready():
+	enemy_loader.load_enemy()
 	Database.combat_changed.connect(refresh_ui)
 	Database.enemy_damaged.connect(_on_enemy_damaged)
 	Database.player_damaged.connect(_on_player_damaged)
@@ -38,6 +41,10 @@ func _on_player_damaged(hp_damage: int, blocked: int, total_amount: int):
 	CombatVFX.spawn_hit_effect(canvas_layer, player_sprite, hp_damage, blocked, total_amount)
 
 func refresh_ui():
+	if Database.current_enemy != null:
+		enemy_sprite.texture = Database.current_enemy.sprite
+		enemy_name_label.text = Database.current_enemy.enemy_name
+
 	player_hp_bar.max_value = Database.player_max_hp
 	player_hp_bar.value = Database.player_hp
 	player_hp_label.text = "%d / %d" % [Database.player_hp, Database.player_max_hp]
