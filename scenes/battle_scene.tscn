@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://r1hovqgu4voi" path="res://art/ui/deckHover2.png" id="11_31luo"]
 [ext_resource type="Script" uid="uid://7fwspjcfx2t6" path="res://ui/deck/deck_ui.gd" id="19_dm2tv"]
 [ext_resource type="Script" uid="uid://dd4v30uant3w5" path="res://scenes/battle_scene.gd" id="20_battle"]
+[ext_resource type="Texture2D" uid="uid://b026o068fswsp" path="res://art/ui/attack_icon.png" id="21_atk"]
+[ext_resource type="Texture2D" uid="uid://bcsq7le6x0r3o" path="res://art/ui/defense_icon.png" id="22_def"]
 
 [sub_resource type="Curve" id="Curve_8qdv8"]
 _data = [Vector2(0, 1), 0.0, -1.4222221, 0, 0, Vector2(0.21910113, 0.75280905), 0.0, 0.0, 0, 0, Vector2(0.8314607, 0.41573036), 0.0, 0.0, 0, 0, Vector2(1, 0.15730345), 0.0, 0.0, 0, 0]
@@ -238,15 +240,19 @@ layout_mode = 2
 text = "Player"
 horizontal_alignment = 1
 
-[node name="playerDefense" type="Label" parent="CanvasLayer/HBoxContainer/playerCon" unique_id=900000001]
+[node name="playerHPRow" type="HBoxContainer" parent="CanvasLayer/HBoxContainer/playerCon" unique_id=900000010]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
-horizontal_alignment = 1
+theme_override_constants/separation = 6
+alignment = 1
 
-[node name="playerHP" type="TextureProgressBar" parent="CanvasLayer/HBoxContainer/playerCon" unique_id=1952157203]
+[node name="playerHPSpacer" type="Control" parent="CanvasLayer/HBoxContainer/playerCon/playerHPRow" unique_id=900000011]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+
+[node name="playerHP" type="TextureProgressBar" parent="CanvasLayer/HBoxContainer/playerCon/playerHPRow" unique_id=1952157203]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_vertical = 4
 nine_patch_stretch = true
 stretch_margin_left = 6
 stretch_margin_top = 6
@@ -255,6 +261,25 @@ stretch_margin_bottom = 6
 texture_under = ExtResource("7_3oc74")
 texture_over = ExtResource("8_0gp0h")
 texture_progress = ExtResource("9_g72on")
+
+[node name="playerDefense" type="HBoxContainer" parent="CanvasLayer/HBoxContainer/playerCon/playerHPRow" unique_id=900000001]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="icon" type="TextureRect" parent="CanvasLayer/HBoxContainer/playerCon/playerHPRow/playerDefense" unique_id=900000012]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("22_def")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="label" type="Label" parent="CanvasLayer/HBoxContainer/playerCon/playerHPRow/playerDefense" unique_id=900000013]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "0"
+vertical_alignment = 1
 
 [node name="enemyCon" type="VBoxContainer" parent="CanvasLayer/HBoxContainer" unique_id=1903647914]
 layout_mode = 2
@@ -271,21 +296,54 @@ layout_mode = 2
 text = "Enemy"
 horizontal_alignment = 1
 
-[node name="enemyDefense" type="Label" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=900000002]
+[node name="enemyIntent" type="HBoxContainer" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=900000003]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="icon" type="TextureRect" parent="CanvasLayer/HBoxContainer/enemyCon/enemyIntent" unique_id=900000021]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("21_atk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="label" type="Label" parent="CanvasLayer/HBoxContainer/enemyCon/enemyIntent" unique_id=900000022]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-horizontal_alignment = 1
+text = "4"
+vertical_alignment = 1
 
-[node name="enemyIntent" type="Label" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=900000003]
+[node name="enemyHPRow" type="HBoxContainer" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=900000020]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="enemyDefense" type="HBoxContainer" parent="CanvasLayer/HBoxContainer/enemyCon/enemyHPRow" unique_id=900000002]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="icon" type="TextureRect" parent="CanvasLayer/HBoxContainer/enemyCon/enemyHPRow/enemyDefense" unique_id=900000023]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("22_def")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="label" type="Label" parent="CanvasLayer/HBoxContainer/enemyCon/enemyHPRow/enemyDefense" unique_id=900000024]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "⚔ 4"
-horizontal_alignment = 1
+text = "0"
+vertical_alignment = 1
 
-[node name="enemyHP" type="TextureProgressBar" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=1584071133]
+[node name="enemyHP" type="TextureProgressBar" parent="CanvasLayer/HBoxContainer/enemyCon/enemyHPRow" unique_id=1584071133]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_vertical = 4
 nine_patch_stretch = true
 stretch_margin_left = 6
 stretch_margin_top = 6
@@ -294,6 +352,10 @@ stretch_margin_bottom = 6
 texture_under = ExtResource("7_3oc74")
 texture_over = ExtResource("8_0gp0h")
 texture_progress = ExtResource("9_g72on")
+
+[node name="enemyHPSpacer" type="Control" parent="CanvasLayer/HBoxContainer/enemyCon/enemyHPRow" unique_id=900000025]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
 
 [node name="actionArea" type="Control" parent="CanvasLayer" unique_id=555883791]
 layout_mode = 3

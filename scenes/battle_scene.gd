@@ -3,14 +3,16 @@ class_name BattleScene
 
 @onready var add_card_component: AddCardComponent = $CanvasLayer/DeckNHand/hand/addCardComponent
 @onready var hand_holder: Control = $CanvasLayer/DeckNHand/hand/HandHolder
-@onready var player_hp_bar: TextureProgressBar = $CanvasLayer/HBoxContainer/playerCon/playerHP
-@onready var enemy_hp_bar: TextureProgressBar = $CanvasLayer/HBoxContainer/enemyCon/enemyHP
+@onready var player_hp_bar: TextureProgressBar = $CanvasLayer/HBoxContainer/playerCon/playerHPRow/playerHP
+@onready var enemy_hp_bar: TextureProgressBar = $CanvasLayer/HBoxContainer/enemyCon/enemyHPRow/enemyHP
 @onready var cost_label: Label = $CanvasLayer/arithmeticaCost/costLabel
 @onready var draw_count_label: Label = $CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer/deckVbox/Label
 @onready var hand_count_label: Label = $CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/HBoxContainer/handvbox/Label
-@onready var player_defense_label: Label = $CanvasLayer/HBoxContainer/playerCon/playerDefense
-@onready var enemy_defense_label: Label = $CanvasLayer/HBoxContainer/enemyCon/enemyDefense
-@onready var enemy_intent_label: Label = $CanvasLayer/HBoxContainer/enemyCon/enemyIntent
+@onready var player_defense_box: HBoxContainer = $CanvasLayer/HBoxContainer/playerCon/playerHPRow/playerDefense
+@onready var player_defense_label: Label = $CanvasLayer/HBoxContainer/playerCon/playerHPRow/playerDefense/label
+@onready var enemy_defense_box: HBoxContainer = $CanvasLayer/HBoxContainer/enemyCon/enemyHPRow/enemyDefense
+@onready var enemy_defense_label: Label = $CanvasLayer/HBoxContainer/enemyCon/enemyHPRow/enemyDefense/label
+@onready var enemy_intent_label: Label = $CanvasLayer/HBoxContainer/enemyCon/enemyIntent/label
 @onready var end_turn_button: Button = $CanvasLayer/DeckNHand/PanelContainer/VBoxContainer/EndTurnButton
 
 func _ready():
@@ -26,9 +28,11 @@ func refresh_ui():
 	cost_label.text = "%d / %d" % [Database.arithmetica, Database.arithmetica_max]
 	draw_count_label.text = str(Database.playerDrawPile.size())
 	hand_count_label.text = "%d/%d" % [Database.playerHandCount, Database.playerMaxHandCount]
-	player_defense_label.text = "🛡 %d" % Database.player_defense if Database.player_defense > 0 else ""
-	enemy_defense_label.text = "🛡 %d" % Database.enemy_defense if Database.enemy_defense > 0 else ""
-	enemy_intent_label.text = "⚔ %d" % Database.enemy_intent_damage
+	player_defense_box.modulate.a = 1.0 if Database.player_defense > 0 else 0.0
+	player_defense_label.text = str(Database.player_defense)
+	enemy_defense_box.modulate.a = 1.0 if Database.enemy_defense > 0 else 0.0
+	enemy_defense_label.text = str(Database.enemy_defense)
+	enemy_intent_label.text = str(Database.enemy_intent_damage)
 
 func _on_end_turn():
 	# Discard the remaining hand, let the enemy strike, then draw 5.
