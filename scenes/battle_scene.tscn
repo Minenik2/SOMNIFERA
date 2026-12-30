@@ -285,17 +285,6 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=2061049084]
-custom_minimum_size = Vector2(0, 200)
-layout_mode = 2
-texture = ExtResource("7_svpld")
-stretch_mode = 5
-
-[node name="name" type="Label" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=658865013]
-layout_mode = 2
-text = "Enemy"
-horizontal_alignment = 1
-
 [node name="enemyIntent" type="HBoxContainer" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=900000003]
 layout_mode = 2
 theme_override_constants/separation = 4
@@ -314,6 +303,17 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "4"
 vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=2061049084]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+texture = ExtResource("7_svpld")
+stretch_mode = 5
+
+[node name="name" type="Label" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=658865013]
+layout_mode = 2
+text = "Enemy"
+horizontal_alignment = 1
 
 [node name="enemyHPRow" type="HBoxContainer" parent="CanvasLayer/HBoxContainer/enemyCon" unique_id=900000020]
 layout_mode = 2
