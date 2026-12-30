@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="Hero" format=3]
+[gd_resource type="Resource" script_class="Hero" format=3 uid="uid://dl1q2p2h1wq6l"]
 
-[ext_resource type="Script" path="res://resources/heroes/hero.gd" id="1_hero"]
+[ext_resource type="Script" uid="uid://16d0u43vuily" path="res://resources/heroes/hero.gd" id="1_hero"]
+
+[sub_resource type="Curve" id="Curve_5gcbl"]
+_limits = [4.0, 300.0, 0.0, 1.0]
+_data = [Vector2(0, 4), 0.0, 0.0, 0, 0, Vector2(1, 300), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [resource]
 script = ExtResource("1_hero")
-base_hp = 30
-additional_hp = 0
-level = 1
-max_level = 10
+max_level = 80
+basehp_curve = SubResource("Curve_5gcbl")
