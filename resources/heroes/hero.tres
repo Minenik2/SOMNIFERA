@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Hero" format=3]
+
+[ext_resource type="Script" path="res://resources/heroes/hero.gd" id="1_hero"]
+
+[resource]
+script = ExtResource("1_hero")
+base_hp = 30
+additional_hp = 0
+level = 1
+max_level = 10
