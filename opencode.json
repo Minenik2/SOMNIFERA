@@ -1,26 +1,28 @@
 {
-  "$schema": "https://opencode.ai/config.json",
-  "model": "llamacpp/muse-glimmer-30b",
+  "$schema": "https://opencode.ai",
+  "model": "llamacpp/NemoChonk-Nano-95B-A7B",
   "providers": {
     "llamacpp": {
       "name": "llama.cpp (Local)",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://127.0.0.1:8080/v1",
-        "apiKey": "local"
+        "baseURL": "http://localhost:8080/v1",
+        "apiKey": "local",
+        "headerTimeout": false,
+        "chunkTimeout": false
       },
       "models": {
-        "muse-glimmer-30b": {
-          "modelID": "muse-glimmer-30b",
-          "name": "Muse-Glimmer 30B (Local)",
+        "NemoChonk-Nano-95B-A7B": {
+          "modelID": "NemoChonk-Nano-95B-A7B",
+          "name": "NemoChonk Nano 95B-A7B (Local)",
           "capabilities": {
             "tools": true,
             "input": ["text"],
             "output": ["text"]
           },
           "limit": {
-            "context": 131072,
-            "output": 4096
+            "context": 204800,
+            "output": 32768
           }
         }
       }
