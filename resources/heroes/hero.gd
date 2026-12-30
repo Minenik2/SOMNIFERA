@@ -1,6 +1,7 @@
 extends Resource
 class_name Hero
 
+@export var name: String
 ## Base HP at the current level. Level-up gains are added to this value.
 @export_range(0, 9999, 1) var base_hp: int = 30
 

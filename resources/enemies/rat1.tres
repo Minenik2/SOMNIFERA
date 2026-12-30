@@ -1,7 +1,22 @@
 [gd_resource type="Resource" script_class="Enemy" format=3 uid="uid://cp4tvfsxmhawo"]
 
+[ext_resource type="Script" uid="uid://csn62i7fxaj21" path="res://resources/enemies/enemyAction/enemyAction.gd" id="1_dbdjm"]
 [ext_resource type="Script" uid="uid://c7yyybdq40bup" path="res://resources/enemies/enemyStat.gd" id="1_inch3"]
 [ext_resource type="Texture2D" uid="uid://uflvrnipud38" path="res://art/player.png" id="2_prpu3"]
+
+[sub_resource type="Resource" id="Resource_jrwob"]
+script = ExtResource("1_dbdjm")
+metadata/_custom_type_script = "uid://csn62i7fxaj21"
+
+[sub_resource type="Resource" id="Resource_porms"]
+script = ExtResource("1_dbdjm")
+intent = 2
+metadata/_custom_type_script = "uid://csn62i7fxaj21"
+
+[sub_resource type="Curve" id="Curve_dbdjm"]
+_limits = [3.0, 50.0, 0.0, 1.0]
+_data = [Vector2(0, 3), 0.0, 0.0, 0, 0, Vector2(1, 50), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="Curve" id="Curve_prpu3"]
 _limits = [30.0, 300.0, 0.0, 1.0]
@@ -12,8 +27,10 @@ point_count = 2
 script = ExtResource("1_inch3")
 enemy_name = "Rat"
 sprite = ExtResource("2_prpu3")
+actions = Array[Resource]([SubResource("Resource_jrwob"), SubResource("Resource_porms")])
 max_level = 80
 base_hp = 0
 base_atk = 0
 hp_curve = SubResource("Curve_prpu3")
+atk_curve = SubResource("Curve_dbdjm")
 metadata/_custom_type_script = "uid://c7yyybdq40bup"

@@ -5,6 +5,8 @@ class_name Enemy
 
 @export var sprite: CompressedTexture2D
 
+@export var actions: Array[EnemyAction] = []
+
 @export_range(1, 100, 1) var level: int = 1
 @export_range(1, 100, 1) var max_level: int = 10
 
@@ -19,6 +21,8 @@ class_name Enemy
 var max_hp: int
 var current_hp: int
 var attack_power: int
+
+var intent_component: IntentComponent = IntentComponent.new()
 
 
 func initialize() -> void:
@@ -49,3 +53,11 @@ func sample_curve(curve: Curve, progress: float) -> int:
 		return 0
 
 	return maxi(0, roundi(curve.sample(progress)))
+
+# intent
+
+func declare_intent() -> void:
+	intent_component.declare_intent(self)
+
+func get_intent_text() -> String:
+	return intent_component.get_intent_text(self)

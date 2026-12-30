@@ -9,5 +9,6 @@ point_count = 2
 
 [resource]
 script = ExtResource("1_hero")
+name = "Dikke"
 max_level = 80
 basehp_curve = SubResource("Curve_5gcbl")

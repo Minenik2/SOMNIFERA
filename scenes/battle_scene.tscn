@@ -39,7 +39,7 @@ anchors_preset = 0
 script = ExtResource("20_battle")
 metadata/_custom_type_script = "uid://d12v3t6wrfe5r"
 
-[node name="EnemyLoader" type="Node" parent="."]
+[node name="EnemyLoader" type="Node" parent="." unique_id=1680057275]
 script = ExtResource("23_enemy_loader")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1422232354]
@@ -273,7 +273,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 14
@@ -379,7 +378,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 14
