@@ -5,20 +5,13 @@ class_name ApplyStatusEffect
 
 
 func apply_effect(
-	caster: CharacterStats,
-	reciever: CharacterStats,
-	_characterIcon: turnIcon,
-	_enemy_sprite: enemyIcon,
+	caster: SpellActor,
+	receiver: SpellActor,
 	_spellContext: SpellContext
 ) -> Array:
-	var currentTarget: CharacterStats = caster
-
-	if targetEffect == TARGETING.RECIEVER:
-		currentTarget = reciever
-
+	var currentTarget: SpellActor = pick_target(caster, receiver)
 	if currentTarget.is_dead:
-		return [false, "[color=red]%s[/color] is dead!" % currentTarget.character_name]
-
+		return dead_result(currentTarget)
 	if status_data == null:
 		return [false, "No status effect assigned"]
 
@@ -33,12 +26,12 @@ func apply_effect(
 	]
 
 
-func get_description(_caster: CharacterStats) -> String:
+func get_description(_caster: SpellActor) -> String:
 	var target_name: String = "an enemy"
-
 	if targetEffect == TARGETING.CASTER:
 		target_name = "yourself"
-
+	if status_data == null:
+		return "Apply a status to %s" % target_name
 	return "Apply %s to %s for %d turns" % [
 		status_data.status_name,
 		target_name,
@@ -46,5 +39,5 @@ func get_description(_caster: CharacterStats) -> String:
 	]
 
 
-func get_scaling_description(caster: CharacterStats) -> String:
+func get_scaling_description(caster: SpellActor) -> String:
 	return get_description(caster)

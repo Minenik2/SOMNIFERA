@@ -1,4 +1,3 @@
-
 extends BaseSpellEffect
 class_name DamageSpellEffect
 
@@ -9,76 +8,46 @@ class_name DamageSpellEffect
 
 
 func apply_effect(
-	caster: CharacterStats,
-	reciever: CharacterStats,
-	characterIcon: turnIcon,
-	_enemy_sprite: enemyIcon,
-	_context: SpellContext
+	caster: SpellActor,
+	receiver: SpellActor,
+	context: SpellContext
 ) -> Array:
-	var currentTarget: CharacterStats = caster
-
-	if targetEffect == TARGETING.RECIEVER:
-		currentTarget = reciever
-
+	var currentTarget: SpellActor = pick_target(caster, receiver)
 	if currentTarget.is_dead:
-		return [false, "[color=red]%s[/color] is dead!" % currentTarget.character_name]
+		return dead_result(currentTarget)
 
-	# Calculate damage
 	var damage: int = calculate_amount(caster)
-
 	if uses_magic_power:
 		damage += caster.magic_power
-
 	damage = maxi(0, damage)
 
-	# Play damage visual
-	# Replace with your own damage animation if needed.
-	# characterIcon.show_damage(damage)
-
-	# Apply damage
-	#currentTarget.current_hp = maxi(0, currentTarget.current_hp - damage)
+	var actual_damage: int = currentTarget.take_damage(damage)
+	context.damage_dealt += actual_damage
+	context.last_effect_amount = actual_damage
 
 	return [
 		true,
-		", dealing [color=red]%d[/color] damage" % damage,
-		damage
+		", dealing [color=red]%d[/color] damage" % actual_damage,
+		actual_damage
 	]
 
 
-func calculate_amount(target: CharacterStats) -> int:
-	match scaling_stat:
-		SCALING_STAT.NONE:
-			return damage_amount
-		SCALING_STAT.STRENGTH:
-			return damage_amount + floori(target.strength * scaling_precent / 100.0)
-		SCALING_STAT.INTELLIGENCE:
-			return damage_amount + floori(target.intelligence * scaling_precent / 100.0)
-		SCALING_STAT.VITALITY:
-			return damage_amount + floori(target.vitality * scaling_precent / 100.0)
-		SCALING_STAT.DEXTERITY:
-			return damage_amount + floori(target.dexterity * scaling_precent / 100.0)
-		SCALING_STAT.FAITH:
-			return damage_amount + floori(target.faith * scaling_precent / 100.0)
-
-	return damage_amount
+func calculate_amount(caster: SpellActor) -> int:
+	return calculate_scaled(damage_amount, caster, scaling_stat, scaling_precent)
 
 
-func get_description(caster: CharacterStats) -> String:
+func get_description(caster: SpellActor) -> String:
 	var total_damage: int = calculate_amount(caster)
-
 	if uses_magic_power:
 		total_damage += caster.magic_power
-
 	if targetEffect == TARGETING.CASTER:
 		return "Deal [color=red]%d[/color] damage to yourself" % total_damage
-
 	return "Deal [color=red]%d[/color] damage to an enemy" % total_damage
 
 
-func get_scaling_description(caster: CharacterStats) -> String:
+func get_scaling_description(caster: SpellActor) -> String:
 	var base_text: String = "%d + " % damage_amount if damage_amount > 0 else ""
 	var magic_text: String = " + Magic Power" if uses_magic_power else ""
-
 	var target_name: String = "an enemy"
 	if targetEffect == TARGETING.CASTER:
 		target_name = "yourself"
@@ -91,24 +60,13 @@ func get_scaling_description(caster: CharacterStats) -> String:
 				target_name
 			]
 		SCALING_STAT.STRENGTH:
-			return "Deal (%s%.0f%% STR%s) damage to %s" % [
-				base_text, scaling_precent, magic_text, target_name
-			]
+			return "Deal (%s%.0f%% STR%s) damage to %s" % [base_text, scaling_precent, magic_text, target_name]
 		SCALING_STAT.INTELLIGENCE:
-			return "Deal (%s%.0f%% INT%s) damage to %s" % [
-				base_text, scaling_precent, magic_text, target_name
-			]
+			return "Deal (%s%.0f%% INT%s) damage to %s" % [base_text, scaling_precent, magic_text, target_name]
 		SCALING_STAT.VITALITY:
-			return "Deal (%s%.0f%% VIT%s) damage to %s" % [
-				base_text, scaling_precent, magic_text, target_name
-			]
+			return "Deal (%s%.0f%% VIT%s) damage to %s" % [base_text, scaling_precent, magic_text, target_name]
 		SCALING_STAT.DEXTERITY:
-			return "Deal (%s%.0f%% DEX%s) damage to %s" % [
-				base_text, scaling_precent, magic_text, target_name
-			]
+			return "Deal (%s%.0f%% DEX%s) damage to %s" % [base_text, scaling_precent, magic_text, target_name]
 		SCALING_STAT.FAITH:
-			return "Deal (%s%.0f%% FAI%s) damage to %s" % [
-				base_text, scaling_precent, magic_text, target_name
-			]
-
+			return "Deal (%s%.0f%% FAI%s) damage to %s" % [base_text, scaling_precent, magic_text, target_name]
 	return ""
