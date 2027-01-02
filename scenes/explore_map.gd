@@ -39,12 +39,24 @@ func _ready() -> void:
 	_build_player_marker()
 	_reveal_around(player_coord)
 	_update_hoverable()
+	_position_camera()
+
+
+# The .tscn transform alone is easy to get subtly wrong, so aim the
+# camera at the board centre in code: (0, 14, 10) looking at the origin
+# gives a ~54.5 degree pitch, inside the requested 45-55 range.
+func _position_camera() -> void:
+	var camera := get_node_or_null("Camera3D") as Camera3D
+	if camera == null:
+		return
+	camera.look_at_from_position(Vector3(0.0, 14.0, 10.0), Vector3.ZERO, Vector3.UP)
+	camera.current = true
 
 
 func _build_map_plane() -> void:
 	var plane := MeshInstance3D.new()
 	var mesh := PlaneMesh.new()
-	var board_size: float = hex_size * 1.5 * board_radius + hex_size * 2.5
+	var board_size: float = hex_size * (3.0 * board_radius + 3.0)
 	mesh.size = Vector2(board_size, board_size)
 	plane.mesh = mesh
 	var mat := StandardMaterial3D.new()
