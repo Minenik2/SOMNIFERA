@@ -1,5 +1,4 @@
-shader_type spatial;
-render_mode unshaded;
+shader_type canvas_item;
 
 // Dark, ominous drifting smoke: domain-warped FBM noise in near-black
 // charcoal/purple, with faint sickly grey-green wisps and a slow ember glow.
@@ -63,5 +62,5 @@ void fragment() {
 	float vignette = smoothstep(1.15, 0.35, distance(UV, vec2(0.5)));
 	color *= mix(0.55, 1.0, vignette);
 
-	ALBEDO = color;
+	COLOR = vec4(color, 1.0);
 }
