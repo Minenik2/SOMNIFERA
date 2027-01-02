@@ -21,6 +21,7 @@ var _move_tween: Tween
 var _hovered_tile: HexTile
 
 const CAMERA_OFFSET := Vector3(0.0, 8.0, 10.0)
+const SMOKE_SHADER := preload("res://shaders/smoke_background.gdshader")
 
 
 static func hex_distance(a: Vector2i, b: Vector2i) -> int:
@@ -59,16 +60,17 @@ func _focus_camera_on(center: Vector3) -> void:
 
 
 func _build_map_plane() -> void:
+	# Ground plane under the hex prisms (y = -0.05, below their y = 0 base),
+	# so the smoke shader is physically below the hexagons, not over them.
 	var plane := MeshInstance3D.new()
 	var mesh := PlaneMesh.new()
 	var board_size: float = hex_size * (3.0 * board_radius + 3.0)
 	mesh.size = Vector2(board_size, board_size)
 	plane.mesh = mesh
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.10, 0.08, 0.12)
-	mat.roughness = 1.0
-	plane.material_override = mat
-	plane.position.y = -0.02
+	var smoke := ShaderMaterial.new()
+	smoke.shader = SMOKE_SHADER
+	plane.material_override = smoke
+	plane.position.y = -0.05
 	add_child(plane)
 
 

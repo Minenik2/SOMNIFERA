@@ -2,11 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bcx554dehtifu" path="res://scenes/explore_map.gd" id="1_map"]
 [ext_resource type="Script" uid="uid://r745eu16p65q" path="res://scenes/explore_hud.gd" id="2_hud"]
-[ext_resource type="Shader" path="res://shaders/smoke_background.gdshader" id="3_smoke"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_smoke"]
-shader = ExtResource("3_smoke")
-
 [sub_resource type="Environment" id="Environment_board"]
 background_mode = 1
 background_color = Color(0.07, 0.05, 0.1, 1)
@@ -29,19 +24,6 @@ shadow_enabled = true
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1635219331]
 transform = Transform3D(1, 0, 0, 0, 0.642788, -0.766044, 0, 0.766044, 0.642788, 0, 15, 10.5)
 fov = 55.0
-
-[node name="SmokeBackground" type="CanvasLayer" parent="." unique_id=991001]
-layer = -10
-
-[node name="Smoke" type="ColorRect" parent="SmokeBackground" unique_id=991002]
-material = SubResource("ShaderMaterial_smoke")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1586735979]
 script = ExtResource("2_hud")
