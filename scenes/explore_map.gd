@@ -1,0 +1,187 @@
+extends Node3D
+class_name ExploreMap
+
+signal encounter_started(tile: HexTile)
+signal event_started(tile: HexTile)
+signal shop_opened(tile: HexTile)
+signal boss_encountered(tile: HexTile)
+signal tile_entered(tile: HexTile)
+
+@export var board_radius: int = 4
+@export var hex_size: float = 1.0
+@export var reveal_radius: int = 2
+@export var start_coord: Vector2i = Vector2i.ZERO
+@export var map_texture: Texture2D
+
+var tiles: Dictionary = {}
+var player_coord: Vector2i = Vector2i.ZERO
+var is_moving: bool = false
+
+var _player_marker: Node3D
+var _move_tween: Tween
+
+
+static func hex_distance(a: Vector2i, b: Vector2i) -> int:
+	var dq: int = a.x - b.x
+	var dr: int = a.y - b.y
+	var ds: int = -dq - dr
+	return maxi(maxi(absi(dq), absi(dr)), absi(ds))
+
+
+static func axial_to_world(coord: Vector2i, size: float) -> Vector3:
+	return Vector3(size * 1.5 * coord.x, 0.0, size * sqrt(3.0) * (coord.y + coord.x * 0.5))
+
+
+func _ready() -> void:
+	player_coord = start_coord
+	_build_map_plane()
+	_generate_board()
+	_build_player_marker()
+	_reveal_around(player_coord)
+	_update_hoverable()
+
+
+func _build_map_plane() -> void:
+	var plane := MeshInstance3D.new()
+	var mesh := PlaneMesh.new()
+	var board_size: float = hex_size * 1.5 * board_radius + hex_size * 2.5
+	mesh.size = Vector2(board_size, board_size)
+	plane.mesh = mesh
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.16, 0.13, 0.18)
+	mat.roughness = 1.0
+	if map_texture != null:
+		mat.albedo_texture = map_texture
+		mat.uv1_scale = Vector3(2.0, 2.0, 1.0)
+	plane.material_override = mat
+	plane.position.y = -0.02
+	add_child(plane)
+
+
+func _generate_board() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12345
+	var all_coords: Array[Vector2i] = []
+	var special: Array[Vector2i] = []
+	for q in range(-board_radius, board_radius + 1):
+		for r in range(-board_radius, board_radius + 1):
+			var s: int = -q - r
+			if maxi(maxi(absi(q), absi(r)), absi(s)) > board_radius:
+				continue
+			var coord := Vector2i(q, r)
+			all_coords.append(coord)
+			if coord != start_coord and hex_distance(coord, start_coord) >= 2:
+				special.append(coord)
+
+	var boss_coord := Vector2i(board_radius, -board_radius)
+	special.erase(boss_coord)
+
+	var counts := {HexTile.TileType.BATTLE: 6, HexTile.TileType.EVENT: 3, HexTile.TileType.SHOP: 2}
+	for tile_type in counts.keys():
+		for i in range(int(counts[tile_type])):
+			if special.is_empty():
+				break
+			var coord: Vector2i = special[rng.randi_range(0, special.size() - 1)]
+			special.erase(coord)
+			_create_tile(coord, int(tile_type))
+
+	_create_tile(start_coord, HexTile.TileType.EMPTY)
+	_create_tile(boss_coord, HexTile.TileType.BOSS)
+
+	for coord in all_coords:
+		if not tiles.has(coord):
+			_create_tile(coord, HexTile.TileType.EMPTY)
+
+
+func _create_tile(coord: Vector2i, tile_type: int) -> void:
+	var tile := HexTile.new()
+	tile.position = axial_to_world(coord, hex_size)
+	add_child(tile)
+	tile.setup(coord, tile_type)
+	tile.tile_clicked.connect(_on_tile_clicked)
+	tiles[coord] = tile
+
+
+func _build_player_marker() -> void:
+	_player_marker = Node3D.new()
+	_player_marker.name = "PlayerMarker"
+	add_child(_player_marker)
+
+	var pin := MeshInstance3D.new()
+	var pin_mesh := CylinderMesh.new()
+	pin_mesh.top_radius = 0.08
+	pin_mesh.bottom_radius = 0.28
+	pin_mesh.height = 0.7
+	pin_mesh.radial_segments = 12
+	pin.mesh = pin_mesh
+	pin.position.y = 0.7
+	var pin_mat := StandardMaterial3D.new()
+	pin_mat.albedo_color = Color(0.9, 0.25, 0.2)
+	pin.material_override = pin_mat
+	_player_marker.add_child(pin)
+
+	var head := MeshInstance3D.new()
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.3
+	head_mesh.height = 0.6
+	head_mesh.radial_segments = 16
+	head_mesh.rings = 8
+	head.mesh = head_mesh
+	head.position.y = 1.2
+	var head_mat := StandardMaterial3D.new()
+	head_mat.albedo_color = Color(0.95, 0.35, 0.3)
+	head.material_override = head_mat
+	_player_marker.add_child(head)
+
+	_player_marker.position = axial_to_world(player_coord, hex_size)
+
+
+func _on_tile_clicked(tile: HexTile) -> void:
+	if is_moving:
+		return
+	if hex_distance(tile.coord, player_coord) != 1:
+		return
+	_move_to(tile)
+
+
+func _move_to(tile: HexTile) -> void:
+	is_moving = true
+	_update_hoverable()
+	var target: Vector3 = tile.position
+	if _move_tween != null and _move_tween.is_valid():
+		_move_tween.kill()
+	_move_tween = create_tween()
+	_move_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_move_tween.tween_property(_player_marker, "position", target, 0.45)
+	_move_tween.tween_callback(_arrive.bind(tile))
+
+
+func _arrive(tile: HexTile) -> void:
+	player_coord = tile.coord
+	tile.visited = true
+	_reveal_around(player_coord)
+	is_moving = false
+	_update_hoverable()
+	tile_entered.emit(tile)
+	match tile.tile_type:
+		HexTile.TileType.BATTLE:
+			encounter_started.emit(tile)
+		HexTile.TileType.EVENT:
+			event_started.emit(tile)
+		HexTile.TileType.SHOP:
+			shop_opened.emit(tile)
+		HexTile.TileType.BOSS:
+			boss_encountered.emit(tile)
+
+
+func _reveal_around(center: Vector2i) -> void:
+	for coord in tiles.keys():
+		var tile: HexTile = tiles[coord]
+		if hex_distance(coord, center) <= reveal_radius:
+			tile.set_revealed(true)
+
+
+func _update_hoverable() -> void:
+	for coord in tiles.keys():
+		var tile: HexTile = tiles[coord]
+		tile.set_hoverable(not is_moving and tile.revealed and hex_distance(coord, player_coord) == 1)
