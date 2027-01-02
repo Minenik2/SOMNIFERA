@@ -49,7 +49,7 @@ func _position_camera() -> void:
 	var camera := get_node_or_null("Camera3D") as Camera3D
 	if camera == null:
 		return
-	camera.look_at_from_position(Vector3(0.0, 14.0, 10.0), Vector3.ZERO, Vector3.UP)
+	camera.look_at_from_position(Vector3(0.0, 8.0, 10.0), Vector3.ZERO, Vector3.UP)
 	camera.current = true
 
 
