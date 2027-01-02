@@ -36,7 +36,6 @@ static func axial_to_world(coord: Vector2i, size: float) -> Vector3:
 
 func _ready() -> void:
 	player_coord = start_coord
-	_build_map_plane()
 	_generate_board()
 	_build_player_marker()
 	_reveal_around(player_coord)
@@ -56,20 +55,6 @@ func _focus_camera_on(center: Vector3) -> void:
 		return
 	camera.look_at_from_position(center + CAMERA_OFFSET, center, Vector3.UP)
 	camera.current = true
-
-
-func _build_map_plane() -> void:
-	var plane := MeshInstance3D.new()
-	var mesh := PlaneMesh.new()
-	var board_size: float = hex_size * (3.0 * board_radius + 3.0)
-	mesh.size = Vector2(board_size, board_size)
-	plane.mesh = mesh
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.10, 0.08, 0.12)
-	mat.roughness = 1.0
-	plane.material_override = mat
-	plane.position.y = -0.02
-	add_child(plane)
 
 
 func _generate_board() -> void:
