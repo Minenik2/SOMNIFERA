@@ -11,7 +11,6 @@ signal tile_entered(tile: HexTile)
 @export var hex_size: float = 1.0
 @export var reveal_radius: int = 2
 @export var start_coord: Vector2i = Vector2i.ZERO
-@export var map_texture: Texture2D
 
 var tiles: Dictionary = {}
 var player_coord: Vector2i = Vector2i.ZERO
@@ -66,11 +65,8 @@ func _build_map_plane() -> void:
 	mesh.size = Vector2(board_size, board_size)
 	plane.mesh = mesh
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.16, 0.13, 0.18)
+	mat.albedo_color = Color(0.10, 0.08, 0.12)
 	mat.roughness = 1.0
-	if map_texture != null:
-		mat.albedo_texture = map_texture
-		mat.uv1_scale = Vector3(2.0, 2.0, 1.0)
 	plane.material_override = mat
 	plane.position.y = -0.02
 	add_child(plane)
