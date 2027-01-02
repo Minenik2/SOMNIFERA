@@ -21,6 +21,8 @@ var _player_marker: Node3D
 var _move_tween: Tween
 var _hovered_tile: HexTile
 
+const CAMERA_OFFSET := Vector3(0.0, 8.0, 10.0)
+
 
 static func hex_distance(a: Vector2i, b: Vector2i) -> int:
 	var dq: int = a.x - b.x
@@ -44,13 +46,16 @@ func _ready() -> void:
 
 
 # The .tscn transform alone is easy to get subtly wrong, so aim the
-# camera at the board centre in code: (0, 14, 10) looking at the origin
-# gives a ~54.5 degree pitch, inside the requested 45-55 range.
+# camera in code from a fixed offset, always centred on the player.
 func _position_camera() -> void:
+	_focus_camera_on(axial_to_world(player_coord, hex_size))
+
+
+func _focus_camera_on(center: Vector3) -> void:
 	var camera := get_node_or_null("Camera3D") as Camera3D
 	if camera == null:
 		return
-	camera.look_at_from_position(Vector3(0.0, 8.0, 10.0), Vector3.ZERO, Vector3.UP)
+	camera.look_at_from_position(center + CAMERA_OFFSET, center, Vector3.UP)
 	camera.current = true
 
 
@@ -203,11 +208,16 @@ func _move_to(tile: HexTile) -> void:
 	_move_tween = create_tween()
 	_move_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_move_tween.tween_property(_player_marker, "position", target, 0.45)
+	var camera := get_node_or_null("Camera3D") as Camera3D
+	if camera != null:
+		# Same duration / easing, so the camera stays centred throughout.
+		_move_tween.parallel().tween_property(camera, "position", target + CAMERA_OFFSET, 0.45)
 	_move_tween.tween_callback(_arrive.bind(tile))
 
 
 func _arrive(tile: HexTile) -> void:
 	player_coord = tile.coord
+	_focus_camera_on(tile.position)
 	tile.visited = true
 	_reveal_around(player_coord)
 	is_moving = false
