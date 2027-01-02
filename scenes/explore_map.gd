@@ -19,6 +19,7 @@ var is_moving: bool = false
 
 var _player_marker: Node3D
 var _move_tween: Tween
+var _hovered_tile: HexTile
 
 
 static func hex_distance(a: Vector2i, b: Vector2i) -> int:
@@ -156,8 +157,45 @@ func _on_tile_clicked(tile: HexTile) -> void:
 	_move_to(tile)
 
 
+# Fallback picking: Area3D.input_event can be unreliable, so also raycast
+# from the camera on click / hover. This is what actually moves the player.
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var tile := _pick_tile(event.position)
+		if tile != null:
+			_on_tile_clicked(tile)
+	elif event is InputEventMouseMotion:
+		var tile := _pick_tile(event.position)
+		if _hovered_tile != tile:
+			if _hovered_tile != null:
+				_hovered_tile.set_highlighted(false)
+			_hovered_tile = tile
+			if _hovered_tile != null:
+				_hovered_tile.set_highlighted(true)
+
+
+func _pick_tile(screen_position: Vector2) -> HexTile:
+	var camera := get_node_or_null("Camera3D") as Camera3D
+	if camera == null:
+		return null
+	var from: Vector3 = camera.project_ray_origin(screen_position)
+	var to: Vector3 = from + camera.project_ray_normal(screen_position) * 100.0
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.has("collider") and hit.collider is HexTile:
+		var tile: HexTile = hit.collider
+		if tile.hoverable and tile.revealed:
+			return tile
+	return null
+
+
 func _move_to(tile: HexTile) -> void:
 	is_moving = true
+	if _hovered_tile != null:
+		_hovered_tile.set_highlighted(false)
+		_hovered_tile = null
 	_update_hoverable()
 	var target: Vector3 = tile.position
 	if _move_tween != null and _move_tween.is_valid():

@@ -164,24 +164,26 @@ func _base_color() -> Color:
 	return Color(0.55, 0.5, 0.42)
 
 
-func _on_mouse_entered() -> void:
+func set_highlighted(value: bool) -> void:
 	if not hoverable or not revealed:
 		return
 	if _hover_tween != null and _hover_tween.is_valid():
 		_hover_tween.kill()
 	_hover_tween = create_tween()
-	_hover_tween.tween_property(_mesh, "position:y", PRISM_HEIGHT * 0.5 + 0.12, 0.12)
-	_material.albedo_color = Color(0.85, 0.75, 0.55)
+	if value:
+		_hover_tween.tween_property(_mesh, "position:y", PRISM_HEIGHT * 0.5 + 0.12, 0.12)
+		_material.albedo_color = Color(0.85, 0.75, 0.55)
+	else:
+		_hover_tween.tween_property(_mesh, "position:y", PRISM_HEIGHT * 0.5, 0.12)
+		_material.albedo_color = _base_color()
+
+
+func _on_mouse_entered() -> void:
+	set_highlighted(true)
 
 
 func _on_mouse_exited() -> void:
-	if not hoverable:
-		return
-	if _hover_tween != null and _hover_tween.is_valid():
-		_hover_tween.kill()
-	_hover_tween = create_tween()
-	_hover_tween.tween_property(_mesh, "position:y", PRISM_HEIGHT * 0.5, 0.12)
-	_material.albedo_color = _base_color()
+	set_highlighted(false)
 
 
 func _on_input_event(_camera: Node, event: InputEvent, _shape_idx: int) -> void:
