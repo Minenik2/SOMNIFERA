@@ -2,18 +2,25 @@
 
 [ext_resource type="Script" uid="uid://bcx554dehtifu" path="res://scenes/explore_map.gd" id="1_map"]
 [ext_resource type="Script" uid="uid://r745eu16p65q" path="res://scenes/explore_hud.gd" id="2_hud"]
-[ext_resource type="Shader" path="res://shaders/smoke_background.gdshader" id="3_smoke"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_smoke"]
-shader = ExtResource("3_smoke")
+[ext_resource type="Shader" uid="uid://cdy7mbwm8xj1v" path="res://shaders/smoke_background.gdshader" id="3_smoke"]
 
 [sub_resource type="Environment" id="Environment_board"]
-background_mode = 1
+background_mode = 3
 background_color = Color(0.07, 0.05, 0.1, 1)
+background_canvas_max_layer = -1
 ambient_light_source = 2
 ambient_light_color = Color(0.65, 0.6, 0.75, 1)
 ambient_light_energy = 0.7
 tonemap_mode = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_smoke"]
+shader = ExtResource("3_smoke")
+shader_parameter/dark_color = Color(0.012, 0.008, 0.018, 1)
+shader_parameter/smoke_color = Color(0.045, 0.038, 0.07, 1)
+shader_parameter/wisp_color = Color(0.16, 0.19, 0.17, 1)
+shader_parameter/ember_color = Color(0.23, 0.1, 0.06, 1)
+shader_parameter/speed = 0.12
+shader_parameter/scale = 4.5
 
 [node name="Explore" type="Node3D" unique_id=302696482]
 script = ExtResource("1_map")
@@ -35,7 +42,6 @@ layer = -10
 
 [node name="Smoke" type="ColorRect" parent="SmokeBackground" unique_id=991002]
 material = SubResource("ShaderMaterial_smoke")
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
